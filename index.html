@@ -962,244 +962,469 @@ cursor: not-allowed;
 </section>
 
 <script>
+1. Inline Product Cards with Sample Photos: Clean cards for Jackets, Helmets, Riding Boots, and Royal Enfield Bikes (Himalayan, Classic 350, and Hunter 350) with sample product photography that updates dynamically when selecting color swatches.
+2. Direct Daily & Multi-Day Pricing (1, 2, 3, and 5 Days): Interactive duration selector pills showing both per-day rate and total INR price directly on every card, plus a live multi-day rate breakdown strip (1 Day, 2 Days, 3 Days, 5 Days).
+3. Interactive Color Swatches with Availability Dots: Color swatches with green/red availability dots, live stock badges, and automatic button state updates when a color is booked out.
+4. WhatsApp Reservation Modal: Clicking "Reserve / Order Gear" opens an interactive WhatsApp reservation modal displaying the selected item, color, duration, calculated total price, optional rider name/dates input, message preview, and direct "Confirm on WhatsApp" launch button (plus Copy Message fallback).
+
+==================== COPY CODE BELOW ====================
+
+<!-- =========================================================
+BULLZ RIDING GEARS & BIKES RENTAL SECTION (HTML + CSS + JS)
+Inline product cards with sample photos, color swatches,
+1 / 2 / 3 / 5-day pricing, and WhatsApp reservation modal.
+========================================================= -->
+<style>
+.bullz-rental-section { padding: 64px 20px; background: #f8fafc; color: #1e293b; font-family: "Inter", "Segoe UI", Roboto, Helvetica, Arial, sans-serif; }
+.bullz-rental-container { max-width: 1200px; margin: 0 auto; }
+.bullz-rental-topbar { display: flex; justify-content: space-between; align-items: flex-end; gap: 20px; margin-bottom: 24px; flex-wrap: wrap; }
+.bullz-rental-topbar .bullz-eyebrow { font-size: 0.75rem; font-weight: 700; letter-spacing: 1px; text-transform: uppercase; color: #b91c1c; margin-bottom: 6px; display: block; }
+.bullz-rental-topbar h2 { font-size: 2rem; font-weight: 800; margin: 0; color: #2c436b; letter-spacing: -0.4px; }
+.bullz-rental-topbar p { margin: 0; max-width: 440px; font-size: 0.94rem; color: #64748b; line-height: 1.5; }
+.bullz-category-tabs { display: flex; gap: 10px; margin-bottom: 28px; flex-wrap: wrap; }
+.bullz-tab-btn { background: #ffffff; color: #334155; border: 1px solid #e2e8f0; border-radius: 999px; padding: 9px 20px; font-size: 0.88rem; font-weight: 600; cursor: pointer; transition: all 0.2s ease; box-shadow: 0 1px 2px rgba(15, 23, 42, 0.04); }
+.bullz-tab-btn:hover { border-color: #2c436b; color: #2c436b; }
+.bullz-tab-btn.active { background: #2c436b; border-color: #2c436b; color: #ffffff; }
+.bullz-rental-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 24px; }
+.bullz-gear-card { background: #ffffff; border: 1px solid #e2e8f0; border-radius: 16px; padding: 20px; display: flex; flex-direction: column; justify-content: space-between; box-shadow: 0 4px 16px rgba(15, 23, 42, 0.05); transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease; }
+.bullz-gear-card:hover { transform: translateY(-4px); box-shadow: 0 10px 24px rgba(15, 23, 42, 0.09); border-color: #cbd5e1; }
+.bullz-card-media { position: relative; height: 185px; border-radius: 12px; background: #f1f5f9; overflow: hidden; margin-bottom: 14px; border: 1px solid #e2e8f0; }
+.bullz-card-media img { width: 100%; height: 100%; object-fit: cover; display: block; transition: transform 0.35s ease; }
+.bullz-gear-card:hover .bullz-card-media img { transform: scale(1.04); }
+.bullz-stock-badge { position: absolute; top: 10px; right: 10px; font-size: 0.72rem; font-weight: 700; padding: 4px 10px; border-radius: 999px; }
+.bullz-stock-badge.in-stock { background: #f0fdf4; color: #15803d; border: 1px solid #bbf7d0; }
+.bullz-stock-badge.out-stock { background: #fef2f2; color: #b91c1c; border: 1px solid #fecaca; }
+.bullz-spec-pill { display: inline-block; font-size: 0.7rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.5px; padding: 4px 10px; border-radius: 6px; background: #fef2f2; color: #b91c1c; margin-bottom: 8px; width: fit-content; }
+.bullz-gear-title { font-size: 1.18rem; font-weight: 700; margin: 0 0 6px; color: #1e293b; }
+.bullz-gear-desc { font-size: 0.86rem; color: #64748b; margin: 0 0 14px; line-height: 1.45; }
+.bullz-control-block { margin-bottom: 14px; }
+.bullz-control-head { display: flex; justify-content: space-between; align-items: center; margin-bottom: 7px; }
+.bullz-control-label { font-size: 0.74rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.4px; color: #475569; }
+.bullz-control-value { font-size: 0.8rem; font-weight: 600; color: #2c436b; }
+.bullz-swatches { display: flex; flex-wrap: wrap; gap: 7px; }
+.bullz-swatch-btn { display: inline-flex; align-items: center; gap: 6px; padding: 5px 10px 5px 6px; border-radius: 999px; border: 1.5px solid #e2e8f0; background: #f8fafc; color: #334155; font-size: 0.77rem; font-weight: 600; cursor: pointer; transition: all 0.15s ease; }
+.bullz-swatch-btn:hover { border-color: #2c436b; }
+.bullz-swatch-btn.active { border-color: #2c436b; background: #eff6ff; color: #1e3a8a; }
+.bullz-swatch-btn.unavailable { opacity: 0.58; }
+.bullz-swatch-circle { width: 15px; height: 15px; border-radius: 50%; border: 1px solid rgba(15, 23, 42, 0.25); flex-shrink: 0; }
+.bullz-avail-dot { width: 7px; height: 7px; border-radius: 50%; flex-shrink: 0; }
+.bullz-avail-dot.yes { background: #16a34a; }
+.https://www.google.com/url?q=http://bullz-avail-dot.no&source=gmail&ust=1797692636039000&sa=E { background: #dc2626; }
+.bullz-tier-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; }
+.bullz-tier-btn { display: flex; flex-direction: column; align-items: center; justify-content: center; padding: 8px 4px; border-radius: 10px; border: 1.5px solid #e2e8f0; background: #f8fafc; color: #334155; cursor: pointer; transition: all 0.15s ease; }
+.bullz-tier-btn:hover { border-color: #2c436b; background: #ffffff; }
+.bullz-tier-btn.active { background: #2c436b; border-color: #2c436b; color: #ffffff; box-shadow: 0 3px 8px rgba(44, 67, 107, 0.22); }
+.bullz-tier-days { font-size: 0.74rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.2px; }
+.bullz-tier-total { font-size: 0.88rem; font-weight: 800; margin-top: 2px; }
+.bullz-tier-perday { font-size: 0.67rem; opacity: 0.85; margin-top: 1px; }
+.bullz-price-summary { border-top: 1px solid #f1f5f9; padding-top: 12px; margin-top: 4px; }
+.bullz-price-row { display: flex; justify-content: space-between; align-items: center; margin-bottom: 5px; font-size: 0.87rem; color: #64748b; }
+.bullz-price-row strong { color: #1e293b; font-weight: 700; }
+.bullz-price-row.total-row { font-size: 0.98rem; color: #1e293b; margin-top: 4px; }
+.bullz-price-row.total-row strong { font-size: 1.15rem; color: #2c436b; }
+.bullz-discount-pill { display: inline-block; margin-left: 6px; padding: 2px 6px; border-radius: 4px; background: #dcfce7; color: #15803d; font-size: 0.69rem; font-weight: 700; }
+.bullz-reserve-btn { margin-top: 14px; width: 100%; padding: 11px 16px; border: none; border-radius: 999px; background: #35507d; color: #ffffff; font-size: 0.9rem; font-weight: 600; cursor: pointer; transition: background 0.2s ease; display: inline-flex; align-items: center; justify-content: center; gap: 8px; }
+.bullz-reserve-btn:hover:not(:disabled) { background: #24385b; }
+.bullz-reserve-btn:disabled { background: #cbd5e1; color: #64748b; cursor: not-allowed; }
+
+/* WhatsApp Reservation Modal */
+.bullz-modal-backdrop { position: fixed; inset: 0; background: rgba(15, 23, 42, 0.62); backdrop-filter: blur(3px); display: none; align-items: center; justify-content: center; padding: 16px; z-index: 9999; }
+.bullz-modal-backdrop.open { display: flex; }
+.bullz-modal-card { background: #ffffff; width: 100%; max-width: 460px; border-radius: 18px; padding: 24px; box-shadow: 0 24px 48px rgba(15, 23, 42, 0.25); border: 1px solid #e2e8f0; position: relative; animation: bullzModalIn 0.18s ease-out; }
+@keyframes bullzModalIn { from { opacity: 0; transform: translateY(10px) scale(0.98); } to { opacity: 1; transform: translateY(0) scale(1); } }
+.bullz-modal-header { display: flex; justify-content: space-between; align-items: flex-start; gap: 12px; margin-bottom: 14px; }
+.bullz-modal-header h3 { margin: 0; font-size: 1.2rem; font-weight: 800; color: #2c436b; }
+.bullz-modal-header p { margin: 3px 0 0; font-size: 0.82rem; color: #64748b; }
+.bullz-modal-close { background: #f1f5f9; border: none; width: 32px; height: 32px; border-radius: 50%; font-size: 1.1rem; color: #475569; cursor: pointer; display: flex; align-items: center; justify-content: center; }
+.bullz-modal-close:hover { background: #e2e8f0; color: #0f172a; }
+.bullz-modal-summary { background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 12px; padding: 14px; margin-bottom: 14px; }
+.bullz-modal-item-top { display: flex; gap: 12px; align-items: center; margin-bottom: 10px; padding-bottom: 10px; border-bottom: 1px solid #e2e8f0; }
+.bullz-modal-item-top img { width: 58px; height: 58px; border-radius: 10px; object-fit: cover; border: 1px solid #cbd5e1; }
+.bullz-modal-item-title { font-size: 0.98rem; font-weight: 700; color: #1e293b; margin: 0 0 3px; }
+.bullz-modal-item-sub { font-size: 0.8rem; color: #64748b; margin: 0; }
+.bullz-modal-row { display: flex; justify-content: space-between; font-size: 0.86rem; color: #475569; margin-bottom: 5px; }
+.bullz-modal-row strong { color: #1e293b; font-weight: 700; }
+.bullz-modal-row.grand { font-size: 1rem; color: #1e293b; padding-top: 6px; border-top: 1px dashed #cbd5e1; margin-top: 6px; margin-bottom: 0; }
+.bullz-modal-row.grand strong { color: #2c436b; font-size: 1.15rem; }
+.bullz-modal-fields { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-bottom: 12px; }
+.bullz-modal-field label { display: block; font-size: 0.74rem; font-weight: 700; color: #475569; margin-bottom: 4px; text-transform: uppercase; }
+.bullz-modal-field input { width: 100%; box-sizing: border-box; padding: 8px 10px; border: 1px solid #cbd5e1; border-radius: 8px; font-size: 0.85rem; color: #1e293b; }
+.bullz-modal-preview { background: #f0fdf4; border: 1px solid #bbf7d0; border-radius: 10px; padding: 10px 12px; font-size: 0.8rem; color: #166534; line-height: 1.45; margin-bottom: 14px; white-space: pre-line; }
+.bullz-modal-actions { display: flex; gap: 10px; }
+.bullz-wa-submit { flex: 1; padding: 12px 16px; border: none; border-radius: 999px; background: #16a34a; color: #ffffff; font-size: 0.92rem; font-weight: 700; cursor: pointer; transition: background 0.2s ease; }
+.bullz-wa-submit:hover { background: #15803d; }
+.bullz-copy-btn { padding: 12px 14px; border: 1px solid #cbd5e1; border-radius: 999px; background: #ffffff; color: #334155; font-size: 0.85rem; font-weight: 600; cursor: pointer; }
+.bullz-copy-btn:hover { background: #f8fafc; border-color: #94a3b8; }
+</style>
+
+<section class="bullz-rental-section" id="riding-gears">
+<div class="bullz-rental-container">
+<div class="bullz-rental-topbar">
+<div>
+<span class="bullz-eyebrow">Safety First &bull; Daily &amp; Multi-Day Rentals</span>
+<h2>Bullz Riding Gears &amp; Rentals</h2>
+</div>
+<p>Select your color swatch and rental duration (1, 2, 3, or 5 days) to see live multi-day savings and reserve directly on WhatsApp.</p>
+</div>
+
+<div class="bullz-category-tabs" id="bullzCategoryTabs">
+<button type="button" class="bullz-tab-btn active" onclick="window.filterBullzCategory('all')">All Rentals</button>
+<button type="button" class="bullz-tab-btn" onclick="window.filterBullzCategory('jacket')">Jackets</button>
+<button type="button" class="bullz-tab-btn" onclick="window.filterBullzCategory('helmet')">Helmets</button>
+<button type="button" class="bullz-tab-btn" onclick="window.filterBullzCategory('boots')">Boots</button>
+<button type="button" class="bullz-tab-btn" onclick="window.filterBullzCategory('bike')">Bikes</button>
+</div>
+
+<div class="bullz-rental-grid" id="bullzRentalGrid"></div>
+</div>
+</section>
+
+<!-- WhatsApp Reservation Modal -->
+<div class="bullz-modal-backdrop" id="bullzWaModal" role="dialog" aria-modal="true" aria-labelledby="bullzModalTitle">
+<div class="bullz-modal-card">
+<div class="bullz-modal-header">
+<div>
+<h3 id="bullzModalTitle">WhatsApp Reservation Summary</h3>
+<p>Review your selected gear or bike before sending to Bullz Riding Gears.</p>
+</div>
+<button type="button" class="bullz-modal-close" aria-label="Close modal" onclick="window.closeBullzModal()">&times;</button>
+</div>
+
+<div class="bullz-modal-summary">
+<div class="bullz-modal-item-top">
+<img id="bullzModalImg" src="" alt="Selected Rental Item" />
+<div>
+<h4 class="bullz-modal-item-title" id="bullzModalItemName"></h4>
+<p class="bullz-modal-item-sub" id="bullzModalCategory"></p>
+</div>
+</div>
+<div class="bullz-modal-row"><span>Selected Color:</span><strong id="bullzModalColor"></strong></div>
+<div class="bullz-modal-row"><span>Rental Duration:</span><strong id="bullzModalDuration"></strong></div>
+<div class="bullz-modal-row"><span>Effective Daily Rate:</span><strong id="bullzModalDailyRate"></strong></div>
+<div class="bullz-modal-row grand"><span>Calculated Total:</span><strong id="bullzModalTotal"></strong></div>
+</div>
+
+<div class="bullz-modal-fields">
+<div class="bullz-modal-field">
+<label for="bullzRiderName">Your Name (Optional)</label>
+<input type="text" id="bullzRiderName" placeholder="e.g. Rahul Sharma" oninput="window.updateBullzModalPreview()" />
+</div>
+<div class="bullz-modal-field">
+<label for="bullzPickupDate">Pickup Date (Optional)</label>
+<input type="date" id="bullzPickupDate" oninput="window.updateBullzModalPreview()" />
+</div>
+</div>
+
+<div class="bullz-modal-preview" id="bullzModalMsgPreview"></div>
+
+<div class="bullz-modal-actions">
+<button type="button" class="bullz-copy-btn" id="bullzCopyMsgBtn" onclick="window.copyBullzModalMessage()">Copy</button>
+<button type="button" class="bullz-wa-submit" onclick="window.launchBullzWhatsApp()">Send on WhatsApp</button>
+</div>
+</div>
+</div>
+
+<script>
 (function () {
-// 1. RENTAL INVENTORY: Edit base daily price (INR), variant price adjustments, colors & stock here
+const whatsappNumber = "919365342480";
+const durationTiers = [1, 2, 3, 5];
+
 const rentalInventory = [
 {
-id: "re-himalayan",
-type: "bike",
-category: "Adventure Bike",
-title: "Royal Enfield Himalayan",
-description: "450cc / 411cc adventure tourer built for Himalayan passes, off-road trails & long-distance luggage.",
-baseDailyRate: 1800,
+id: "touring-jacket",
+category: "jacket",
+badge: "ALL-WEATHER THERMAL LINER",
+title: "Level-2 Touring Riding Jacket",
+description: "600D Cordura abrasion shell with CE Level-2 shoulder, elbow & back armor plus removable thermal & rain liners.",
+baseDailyRate: 200,
+buyNewPrice: 5999,
 variants: [
-{ name: "Slate Salt", hex: "#cbd5e1", available: true, stockCount: 3, dailyDelta: 0 },
-{ name: "Hanle Black", hex: "#1e293b", available: true, stockCount: 2, dailyDelta: 100 },
-{ name: "Kamet White", hex: "#f8fafc", available: false, stockCount: 0, dailyDelta: 100 }
-],
-svgPath: "M10 34a6 6 0 1 0 0 .01M38 34a6 6 0 1 0 0 .01M10 34l7-14h10l5 7h6M22 20l-3-6h-5M29 27l-5 7H14"
+{ name: "Stealth Black", hex: "#111827", available: true, stockCount: 4, dailyDelta: 0, imageUrl: "https://www.google.com/url?q=https://images.unsplash.com/photo-1551028719-00167b16eac5?auto%3Dformat%26fit%3Dcrop%26w%3D800%26q%3D80&source=gmail&ust=1797692636039000&sa=E" },
+{ name: "Desert Sand", hex: "#c2a878", available: true, stockCount: 2, dailyDelta: 30, imageUrl: "https://www.google.com/url?q=https://images.unsplash.com/photo-1520975954732-35dd22299614?auto%3Dformat%26fit%3Dcrop%26w%3D800%26q%3D80&source=gmail&ust=1797692636039000&sa=E" },
+{ name: "Hi-Vis Neon", hex: "#eab308", available: false, stockCount: 0, dailyDelta: 30, imageUrl: "https://www.google.com/url?q=https://images.unsplash.com/photo-1591047139829-d91aecb6caea?auto%3Dformat%26fit%3Dcrop%26w%3D800%26q%3D80&source=gmail&ust=1797692636039000&sa=E" }
+]
+},
+{
+id: "dual-visor-helmet",
+category: "helmet",
+badge: "DOT & ECE 22.06 CERTIFIED",
+title: "ECE 22.06 Dual-Visor Helmet",
+description: "Aerodynamic polycarbonate shell, internal drop-down sun visor, Pinlock-ready anti-fog shield & washable liner.",
+baseDailyRate: 150,
+buyNewPrice: 4499,
+variants: [
+{ name: "Matte Black", hex: "#1e293b", available: true, stockCount: 5, dailyDelta: 0, imageUrl: "https://www.google.com/url?q=https://images.unsplash.com/photo-1558981806-ec527fa84c39?auto%3Dformat%26fit%3Dcrop%26w%3D800%26q%3D80&source=gmail&ust=1797692636039000&sa=E" },
+{ name: "Pearl White", hex: "#f8fafc", available: true, stockCount: 3, dailyDelta: 20, imageUrl: "https://www.google.com/url?q=https://images.unsplash.com/photo-1609630875171-b1321377ee65?auto%3Dformat%26fit%3Dcrop%26w%3D800%26q%3D80&source=gmail&ust=1797692636039000&sa=E" },
+{ name: "Racing Red", hex: "#dc2626", available: false, stockCount: 0, dailyDelta: 20, imageUrl: "https://www.google.com/url?q=https://images.unsplash.com/photo-1568772585407-9361f9bf3a87?auto%3Dformat%26fit%3Dcrop%26w%3D800%26q%3D80&source=gmail&ust=1797692636039000&sa=E" }
+]
+},
+{
+id: "touring-boots",
+category: "boots",
+badge: "WATERPROOF + ANKLE ARMOR",
+title: "Adventure Touring Riding Boots",
+description: "Full-grain microfiber & waterproof membrane with TPU shin/ankle protection and oil-resistant high-grip lug sole.",
+baseDailyRate: 180,
+buyNewPrice: 5499,
+variants: [
+{ name: "Obsidian Black", hex: "#0f172a", available: true, stockCount: 4, dailyDelta: 0, imageUrl: "https://www.google.com/url?q=https://images.unsplash.com/photo-1608256246200-53e635b5b65f?auto%3Dformat%26fit%3Dcrop%26w%3D800%26q%3D80&source=gmail&ust=1797692636039000&sa=E" },
+{ name: "Saddle Brown", hex: "#78350f", available: true, stockCount: 2, dailyDelta: 20, imageUrl: "https://www.google.com/url?q=https://images.unsplash.com/photo-1542291026-7eec264c27ff?auto%3Dformat%26fit%3Dcrop%26w%3D800%26q%3D80&source=gmail&ust=1797692636039000&sa=E" },
+{ name: "Mud Tan", hex: "#b45309", available: false, stockCount: 0, dailyDelta: 20, imageUrl: "https://www.google.com/url?q=https://images.unsplash.com/photo-1520639888713-7851133b1ed0?auto%3Dformat%26fit%3Dcrop%26w%3D800%26q%3D80&source=gmail&ust=1797692636039000&sa=E" }
+]
+},
+{
+id: "re-himalayan",
+category: "bike",
+badge: "450CC / 411CC ADVENTURE",
+title: "Royal Enfield Himalayan",
+description: "Long-travel suspension, switchable ABS & luggage racks built for Tawang, Ziro & high Himalayan passes.",
+baseDailyRate: 1800,
+buyNewPrice: null,
+variants: [
+{ name: "Slate Himalayan Salt", hex: "#cbd5e1", available: true, stockCount: 3, dailyDelta: 0, imageUrl: "https://www.google.com/url?q=https://images.unsplash.com/photo-1558981403-c5f9899a28bc?auto%3Dformat%26fit%3Dcrop%26w%3D800%26q%3D80&source=gmail&ust=1797692636039000&sa=E" },
+{ name: "Hanle Black", hex: "#1e293b", available: true, stockCount: 2, dailyDelta: 100, imageUrl: "https://www.google.com/url?q=https://images.unsplash.com/photo-1568772585407-9361f9bf3a87?auto%3Dformat%26fit%3Dcrop%26w%3D800%26q%3D80&source=gmail&ust=1797692636039000&sa=E" },
+{ name: "Kamet White", hex: "#f8fafc", available: false, stockCount: 0, dailyDelta: 100, imageUrl: "https://www.google.com/url?q=https://images.unsplash.com/photo-1558981806-ec527fa84c39?auto%3Dformat%26fit%3Dcrop%26w%3D800%26q%3D80&source=gmail&ust=1797692636039000&sa=E" }
+]
 },
 {
 id: "re-classic-350",
-type: "bike",
-category: "Cruiser Bike",
+category: "bike",
+badge: "349CC J-SERIES CRUISER",
 title: "Royal Enfield Classic 350",
-description: "349cc J-series retro cruiser with torquey low-end pull and comfortable upright touring posture.",
+description: "Refined 349cc engine with dual-channel ABS and plush upright ergonomics for Meghalaya & Assam highways.",
 baseDailyRate: 1300,
+buyNewPrice: null,
 variants: [
-{ name: "Stealth Black", hex: "#0f172a", available: true, stockCount: 4, dailyDelta: 0 },
-{ name: "Desert Sand", hex: "#d6b88d", available: true, stockCount: 2, dailyDelta: 50 },
-{ name: "Chrome Red", hex: "#b91c1c", available: true, stockCount: 1, dailyDelta: 100 }
-],
-svgPath: "M10 34a6 6 0 1 0 0 .01M38 34a6 6 0 1 0 0 .01M10 34l7-14h10l5 7h6M22 20l-3-6h-5M29 27l-5 7H14"
+{ name: "Stealth Black", hex: "#0f172a", available: true, stockCount: 4, dailyDelta: 0, imageUrl: "https://www.google.com/url?q=https://images.unsplash.com/photo-1558980664-769d59546b3d?auto%3Dformat%26fit%3Dcrop%26w%3D800%26q%3D80&source=gmail&ust=1797692636039000&sa=E" },
+{ name: "Signals Desert Sand", hex: "#d6b88d", available: true, stockCount: 2, dailyDelta: 50, imageUrl: "https://www.google.com/url?q=https://images.unsplash.com/photo-1558981285-6f0c94958bb6?auto%3Dformat%26fit%3Dcrop%26w%3D800%26q%3D80&source=gmail&ust=1797692636039000&sa=E" },
+{ name: "Chrome Red", hex: "#b91c1c", available: true, stockCount: 1, dailyDelta: 100, imageUrl: "https://www.google.com/url?q=https://images.unsplash.com/photo-1568772585407-9361f9bf3a87?auto%3Dformat%26fit%3Dcrop%26w%3D800%26q%3D80&source=gmail&ust=1797692636039000&sa=E" }
+]
 },
 {
 id: "re-hunter-350",
-type: "bike",
-category: "Roadster Bike",
+category: "bike",
+badge: "350CC URBAN ROADSTER",
 title: "Royal Enfield Hunter 350",
-description: "Agile, lightweight 350cc urban roadster ideal for city rides and twisty mountain roads.",
+description: "Agile, lightweight 350cc roadster ideal for Guwahati city rides, Shillong day trips & twisty mountain corners.",
 baseDailyRate: 1200,
+buyNewPrice: null,
 variants: [
-{ name: "Rebel Blue", hex: "#2563eb", available: true, stockCount: 3, dailyDelta: 0 },
-{ name: "Dapper Grey", hex: "#64748b", available: true, stockCount: 2, dailyDelta: 0 },
-{ name: "Rebel Red", hex: "#dc2626", available: false, stockCount: 0, dailyDelta: 50 }
-],
-svgPath: "M10 34a6 6 0 1 0 0 .01M38 34a6 6 0 1 0 0 .01M10 34l7-14h10l5 7h6M22 20l-3-6h-5M29 27l-5 7H14"
-},
-{
-id: "jacket",
-type: "gear",
-category: "Armored Jacket",
-title: "All-Weather Touring Jacket",
-description: "CE Level-2 shoulder, elbow & back protection with removable thermal & rain liner.",
-baseDailyRate: 499,
-variants: [
-{ name: "Stealth Black", hex: "#1e293b", available: true, stockCount: 4, dailyDelta: 0 },
-{ name: "Racing Red", hex: "#dc2626", available: true, stockCount: 2, dailyDelta: 50 },
-{ name: "Hi-Vis Neon", hex: "#eab308", available: false, stockCount: 0, dailyDelta: 50 }
-],
-svgPath: "M16 4l-6 4-4 14 4 2 2-9v25h20V15l2 9 4-2-4-14-6-4-3 4h-6l-3-4z"
-},
-{
-id: "helmet",
-type: "gear",
-category: "Full-Face Helmet",
-title: "Aero Pro Carbon Helmet",
-description: "DOT & ECE 22.06 certified, anti-fog Pinlock visor & dual-density EPS liner.",
-baseDailyRate: 349,
-variants: [
-{ name: "Matte Charcoal", hex: "#334155", available: true, stockCount: 5, dailyDelta: 0 },
-{ name: "Pearl White", hex: "#f8fafc", available: true, stockCount: 3, dailyDelta: 30 },
-{ name: "Cobalt Blue", hex: "#2563eb", available: true, stockCount: 1, dailyDelta: 50 }
-],
-svgPath: "M24 6C14.1 6 6 13.6 6 23c0 7.2 4.3 13.4 10.6 16.2L20 42h16c3.3 0 6-2.7 6-6v-3c0-14.9-8.1-27-18-27zm-2 14h15.2c1.1 2.5 1.8 5.2 1.8 8H22v-8z"
-},
-{
-id: "boots",
-type: "gear",
-category: "Riding Boots",
-title: "Adventure Touring Boots",
-description: "Waterproof membrane, ankle torsion brace & high-grip oil-resistant sole.",
-baseDailyRate: 399,
-variants: [
-{ name: "Obsidian Black", hex: "#0f172a", available: true, stockCount: 3, dailyDelta: 0 },
-{ name: "Saddle Brown", hex: "#92400e", available: true, stockCount: 2, dailyDelta: 40 },
-{ name: "Desert Tan", hex: "#d97706", available: false, stockCount: 0, dailyDelta: 40 }
-],
-svgPath: "M14 6h12v18l10 6v8H10v-8l4-4V6zm-4 34h26v4H10v-4z"
+{ name: "Rebel Blue", hex: "#2563eb", available: true, stockCount: 3, dailyDelta: 0, imageUrl: "https://www.google.com/url?q=https://images.unsplash.com/photo-1558981806-ec527fa84c39?auto%3Dformat%26fit%3Dcrop%26w%3D800%26q%3D80&source=gmail&ust=1797692636039000&sa=E" },
+{ name: "Dapper Grey", hex: "#64748b", available: true, stockCount: 2, dailyDelta: 50, imageUrl: "https://www.google.com/url?q=https://images.unsplash.com/photo-1558981403-c5f9899a28bc?auto%3Dformat%26fit%3Dcrop%26w%3D800%26q%3D80&source=gmail&ust=1797692636039000&sa=E" },
+{ name: "Rebel Red", hex: "#dc2626", available: false, stockCount: 0, dailyDelta: 50, imageUrl: "https://www.google.com/url?q=https://images.unsplash.com/photo-1568772585407-9361f9bf3a87?auto%3Dformat%26fit%3Dcrop%26w%3D800%26q%3D80&source=gmail&ust=1797692636039000&sa=E" }
+]
 }
 ];
 
-const presetDays = [1, 2, 3, 7];
 let activeCategory = "all";
-const state = {};
+let modalBookingData = null;
+const selectionState = {};
 rentalInventory.forEach(function (item) {
-state[https://www.google.com/url?q=http://item.id&source=gmail&ust=1797691991927000&sa=E] = { variantIndex: 0, days: 1 };
+selectionState[https://www.google.com/url?q=http://item.id&source=gmail&ust=1797692636039000&sa=E] = { variantIndex: 0, days: 1 };
 });
 
-function calculatePricing(baseRate, variantDelta, days) {
-const effectiveDaily = baseRate + (variantDelta || 0);
+function calculateTierPrice(baseDaily, variantDelta, days) {
+const standardDaily = baseDaily + (variantDelta || 0);
 let discountPercent = 0;
-if (days >= 7) {
-discountPercent = 15;
-} else if (days >= 3) {
-discountPercent = 10;
-} else if (days === 2) {
-discountPercent = 5;
+if (days === 5) { discountPercent = 15; }
+else if (days === 3) { discountPercent = 10; }
+else if (days === 2) { discountPercent = 5; }
+const effectiveDaily = Math.round(standardDaily * (1 - discountPercent / 100));
+const total = effectiveDaily * days;
+return { effectiveDaily: effectiveDaily, total: total, discountPercent: discountPercent };
 }
-const discountedDaily = Math.round(effectiveDaily * (1 - discountPercent / 100));
-const total = discountedDaily * days;
-return { effectiveDaily: effectiveDaily, discountedDaily: discountedDaily, total: total, discountPercent: discountPercent };
+
+function formatINR(num) {
+return "₹" + Number(num).toLocaleString("en-IN");
 }
 
 const gridEl = document.getElementById("bullzRentalGrid");
 
-function renderRentalCards() {
-const visibleItems = activeCategory === "all"
+function renderCards() {
+const filtered = activeCategory === "all"
 ? rentalInventory
-: rentalInventory.filter(function (item) { return item.type === activeCategory; });
+: rentalInventory.filter(function (item) { return item.category === activeCategory; });
 
-gridEl.innerHTML = visibleItems.map(function (item) {
-const current = state[https://www.google.com/url?q=http://item.id&source=gmail&ust=1797691991927000&sa=E];
-const activeVariant = item.variants[current.variantIndex];
-const pricing = calculatePricing(item.baseDailyRate, activeVariant.dailyDelta, current.days);
+gridEl.innerHTML = filtered.map(function (item) {
+const current = selectionState[https://www.google.com/url?q=http://item.id&source=gmail&ust=1797692636039000&sa=E];
+const variant = item.variants[current.variantIndex];
+const selectedPricing = calculateTierPrice(item.baseDailyRate, variant.dailyDelta, current.days);
+const dayWord = current.days === 1 ? "day" : "days";
 
 const swatchesHtml = item.variants.map(function (v, idx) {
-const statusLabel = v.available ? (v.stockCount + " left") : "Out";
-const activeClass = idx === current.variantIndex ? "active" : "";
-const availClass = v.available ? "" : "unavailable";
-const dotClass = v.available ? "in" : "out";
-const titleText = https://www.google.com/url?q=http://v.name&source=gmail&ust=1797691991927000&sa=E + " - " + (v.available ? v.stockCount + " in stock" : "Out of stock");
-return "<button type=\"button\" class=\"bullz-swatch-item " + activeClass + " " + availClass + "\" title=\"" + titleText + "\" onclick=\"window.selectBullzColor('" + https://www.google.com/url?q=http://item.id&source=gmail&ust=1797691991927000&sa=E + "', " + idx + ")\">" +
-"<span class=\"bullz-swatch-dot\" style=\"background-color: " + v.hex + ";\"></span>" +
-"<span>" + https://www.google.com/url?q=http://v.name&source=gmail&ust=1797691991927000&sa=E + "</span>" +
-"<span class=\"bullz-swatch-status " + dotClass + "\" aria-label=\"" + statusLabel + "\"></span>" +
+const isActive = idx === current.variantIndex ? "active" : "";
+const isAvail = v.available ? "" : "unavailable";
+const dotClass = v.available ? "yes" : "no";
+const tooltip = https://www.google.com/url?q=http://v.name&source=gmail&ust=1797692636039000&sa=E + (v.available ? " (" + v.stockCount + " in stock)" : " (Out of stock)");
+return "<button type=\"button\" class=\"bullz-swatch-btn " + isActive + " " + isAvail + "\" title=\"" + tooltip + "\" onclick=\"window.selectBullzVariant('" + https://www.google.com/url?q=http://item.id&source=gmail&ust=1797692636039000&sa=E + "', " + idx + ")\">" +
+"<span class=\"bullz-swatch-circle\" style=\"background:" + v.hex + ";\"></span>" +
+"<span>" + https://www.google.com/url?q=http://v.name&source=gmail&ust=1797692636039000&sa=E + "</span>" +
+"<span class=\"bullz-avail-dot " + dotClass + "\"></span>" +
 "</button>";
 }).join("");
 
-const daysHtml = presetDays.map(function (d) {
-const activeClass = d === current.days ? "active" : "";
-const dayWord = d === 1 ? "Day" : "Days";
-return "<button type=\"button\" class=\"bullz-day-btn " + activeClass + "\" onclick=\"window.selectBullzDays('" + https://www.google.com/url?q=http://item.id&source=gmail&ust=1797691991927000&sa=E + "', " + d + ")\">" + d + " " + dayWord + "</button>";
+const tiersHtml = durationTiers.map(function (d) {
+const tier = calculateTierPrice(item.baseDailyRate, variant.dailyDelta, d);
+const isActive = d === current.days ? "active" : "";
+const dayLabel = d + (d === 1 ? " Day" : " Days");
+return "<button type=\"button\" class=\"bullz-tier-btn " + isActive + "\" onclick=\"window.selectBullzDuration('" + https://www.google.com/url?q=http://item.id&source=gmail&ust=1797692636039000&sa=E + "', " + d + ")\">" +
+"<span class=\"bullz-tier-days\">" + dayLabel + "</span>" +
+"<span class=\"bullz-tier-total\">" + formatINR(tier.total) + "</span>" +
+"<span class=\"bullz-tier-perday\">" + formatINR(tier.effectiveDaily) + "/d</span>" +
+"</button>";
 }).join("");
 
-const iconStyle = item.type === "bike"
-? ("fill: none; stroke: " + activeVariant.hex + "; stroke-width: 2.6; stroke-linecap: round; stroke-linejoin: round;")
-: ("fill: " + activeVariant.hex + "; stroke: #94a3b8; stroke-width: 1.5;");
-
-const stockBadgeText = activeVariant.available
-? ("In Stock (" + activeVariant.stockCount + (item.type === "bike" ? " bikes" : " left") + ")")
+const stockText = variant.available
+? ("In Stock (" + variant.stockCount + (item.category === "bike" ? " bikes" : " left") + ")")
 : "Booked Out";
 
-const discountBadge = pricing.discountPercent > 0
-? ("<span class=\"bullz-discount-tag\">" + pricing.discountPercent + "% OFF</span>")
+const discountTag = selectedPricing.discountPercent > 0
+? "<span class=\"bullz-discount-pill\">" + selectedPricing.discountPercent + "% OFF</span>"
 : "";
 
-const dayLabel = current.days === 1 ? "Day" : "Days";
-const btnText = activeVariant.available
-? ("Book " + activeVariant.name + " (₹" + pricing.total + ")")
-: "Currently Unavailable";
+const buyNewHtml = item.buyNewPrice
+? "<div class=\"bullz-price-row\"><span>Buy New:</span><strong>" + formatINR(item.buyNewPrice) + "</strong></div>"
+: "";
 
-return "<div class=\"bullz-gear-card\">" +
+return "<article class=\"bullz-gear-card\">" +
 "<div>" +
-"<span class=\"bullz-gear-badge\">" + item.category + "</span>" +
-"<div class=\"bullz-gear-preview\">" +
-"<span class=\"bullz-stock-pill " + (activeVariant.available ? "bullz-in-stock" : "bullz-out-stock") + "\">" + stockBadgeText + "</span>" +
-"<svg class=\"bullz-gear-icon\" viewBox=\"0 0 48 48\" style=\"" + iconStyle + "\"><path d=\"" + item.svgPath + "\"></path></svg>" +
+"<div class=\"bullz-card-media\">" +
+"<img src=\"" + variant.imageUrl + "\" alt=\"" + item.title + " - " + https://www.google.com/url?q=http://variant.name&source=gmail&ust=1797692636039000&sa=E + "\" loading=\"lazy\" />" +
+"<span class=\"bullz-stock-badge " + (variant.available ? "in-stock" : "out-stock") + "\">" + stockText + "</span>" +
 "</div>" +
+"<span class=\"bullz-spec-pill\">" + item.badge + "</span>" +
 "<h3 class=\"bullz-gear-title\">" + item.title + "</h3>" +
 "<p class=\"bullz-gear-desc\">" + item.description + "</p>" +
-"<div class=\"bullz-control-group\">" +
-"<div class=\"bullz-control-header\">" +
-"<span class=\"bullz-control-label\">Color & Availability</span>" +
-"<span class=\"bullz-color-name\">" + activeVariant.name + "</span>" +
+"<div class=\"bullz-control-block\">" +
+"<div class=\"bullz-control-head\">" +
+"<span class=\"bullz-control-label\">Color Variant</span>" +
+"<span class=\"bullz-control-value\">" + https://www.google.com/url?q=http://variant.name&source=gmail&ust=1797692636039000&sa=E + "</span>" +
 "</div>" +
-"<div class=\"bullz-color-swatches\">" + swatchesHtml + "</div>" +
+"<div class=\"bullz-swatches\">" + swatchesHtml + "</div>" +
 "</div>" +
-"<div class=\"bullz-control-group\">" +
-"<div class=\"bullz-control-header\">" +
-"<span class=\"bullz-control-label\">Rental Duration</span>" +
-"<span class=\"bullz-color-name\">" + current.days + " " + dayLabel + "</span>" +
+"<div class=\"bullz-control-block\">" +
+"<div class=\"bullz-control-head\">" +
+"<span class=\"bullz-control-label\">Daily &amp; Multi-Day Pricing</span>" +
+"<span class=\"bullz-control-value\">" + current.days + " " + dayWord + " selected</span>" +
 "</div>" +
-"<div class=\"bullz-day-buttons\">" + daysHtml + "</div>" +
-"<div class=\"bullz-custom-days\">" +
-"<span>Custom days (1-30):</span>" +
-"<input type=\"number\" min=\"1\" max=\"30\" value=\"" + current.days + "\" onchange=\"window.selectBullzDays('" + https://www.google.com/url?q=http://item.id&source=gmail&ust=1797691991927000&sa=E + "', this.value)\" />" +
-"</div>" +
+"<div class=\"bullz-tier-grid\">" + tiersHtml + "</div>" +
 "</div>" +
 "</div>" +
 "<div>" +
-"<div class=\"bullz-price-box\">" +
-"<div>" +
-"<div class=\"bullz-price-label\">Total for " + current.days + " " + dayLabel + discountBadge + "</div>" +
-"<div class=\"bullz-price-rate\">₹" + pricing.discountedDaily + " / day</div>" +
+"<div class=\"bullz-price-summary\">" +
+"<div class=\"bullz-price-row\"><span>Daily Rent:</span><strong>" + formatINR(selectedPricing.effectiveDaily) + "/day</strong></div>" +
+buyNewHtml +
+"<div class=\"bullz-price-row total-row\"><span>Selected (" + current.days + " " + dayWord + ")" + discountTag + ":</span><strong>" + formatINR(selectedPricing.total) + "</strong></div>" +
 "</div>" +
-"<div class=\"bullz-price-amount\">₹" + pricing.total + "</div>" +
+"<button type=\"button\" class=\"bullz-reserve-btn\" " + (variant.available ? "" : "disabled") + " onclick=\"window.openBullzModal('" + https://www.google.com/url?q=http://item.id&source=gmail&ust=1797692636039000&sa=E + "')\">" +
+(variant.available ? "Reserve / Order Gear" : "Currently Booked Out") +
+"</button>" +
 "</div>" +
-"<button type=\"button\" class=\"bullz-rent-btn\" " + (activeVariant.available ? "" : "disabled") + " onclick=\"window.bookBullzItem('" + https://www.google.com/url?q=http://item.id&source=gmail&ust=1797691991927000&sa=E + "')\">" + btnText + "</button>" +
-"</div>" +
-"</div>";
+"</article>";
 }).join("");
 }
 
 window.filterBullzCategory = function (category) {
 activeCategory = category;
-const buttons = document.querySelectorAll("#bullzCategoryTabs .bullz-tab-btn");
-buttons.forEach(function (btn) {
-const text = btn.textContent.toLowerCase();
-const isMatch = (category === "all" && text.indexOf("all") !== -1) ||
-(category === "bike" && text.indexOf("bike") !== -1) ||
-(category === "gear" && text.indexOf("gear") !== -1);
-btn.classList.toggle("active", isMatch);
+document.querySelectorAll("#bullzCategoryTabs .bullz-tab-btn").forEach(function (btn) {
+const label = btn.textContent.toLowerCase();
+const match = (category === "all" && label.indexOf("all") !== -1) ||
+(category !== "all" && label.indexOf(category) !== -1);
+btn.classList.toggle("active", match);
 });
-renderRentalCards();
+renderCards();
 };
 
-window.selectBullzColor = function (itemId, variantIndex) {
-state[itemId].variantIndex = variantIndex;
-renderRentalCards();
+window.selectBullzVariant = function (itemId, variantIndex) {
+selectionState[itemId].variantIndex = variantIndex;
+renderCards();
 };
 
-window.selectBullzDays = function (itemId, rawDays) {
-const parsed = Math.max(1, Math.min(30, parseInt(rawDays, 10) || 1));
-state[itemId].days = parsed;
-renderRentalCards();
+window.selectBullzDuration = function (itemId, days) {
+selectionState[itemId].days = days;
+renderCards();
 };
 
-window.bookBullzItem = function (itemId) {
-const item = rentalInventory.find(function (g) { return https://www.google.com/url?q=http://g.id&source=gmail&ust=1797691991927000&sa=E === itemId; });
-const current = state[itemId];
+function buildWhatsAppMessage() {
+if (!modalBookingData) { return ""; }
+const riderName = (document.getElementById("bullzRiderName").value || "").trim();
+const pickupDate = (document.getElementById("bullzPickupDate").value || "").trim();
+const lines = [
+"Hi Bullz Riding Gears! I would like to reserve:",
+"• Item: " + modalBookingData.title,
+"• Color: " + modalBookingData.color,
+"• Duration: " + modalBookingData.durationLabel,
+"• Calculated Price: " + modalBookingData.totalFormatted + " (" + modalBookingData.dailyFormatted + "/day)"
+];
+if (pickupDate) { lines.push("• Preferred Pickup Date: " + pickupDate); }
+if (riderName) { lines.push("• Rider Name: " + riderName); }
+lines.push("Please confirm availability.");
+return lines.join("\n");
+}
+
+window.updateBullzModalPreview = function () {
+const previewEl = document.getElementById("bullzModalMsgPreview");
+if (previewEl) { previewEl.textContent = buildWhatsAppMessage(); }
+};
+
+window.openBullzModal = function (itemId) {
+const item = rentalInventory.find(function (entry) { return https://www.google.com/url?q=http://entry.id&source=gmail&ust=1797692636039000&sa=E === itemId; });
+if (!item) { return; }
+const current = selectionState[itemId];
 const variant = item.variants[current.variantIndex];
-const pricing = calculatePricing(item.baseDailyRate, variant.dailyDelta, current.days);
-alert(
-"Selected: " + item.title +
-"\nColor: " + https://www.google.com/url?q=http://variant.name&source=gmail&ust=1797691991927000&sa=E +
-"\nDuration: " + current.days + (current.days === 1 ? " Day" : " Days") +
-"\nRate: ₹" + pricing.discountedDaily + "/day" +
-"\nTotal Price: ₹" + pricing.total
-);
+const pricing = calculateTierPrice(item.baseDailyRate, variant.dailyDelta, current.days);
+const durationLabel = current.days + (current.days === 1 ? " Day" : " Days");
+
+modalBookingData = {
+title: item.title,
+badge: item.badge,
+color: https://www.google.com/url?q=http://variant.name&source=gmail&ust=1797692636039000&sa=E,
+imageUrl: variant.imageUrl,
+durationLabel: durationLabel,
+dailyFormatted: formatINR(pricing.effectiveDaily),
+totalFormatted: formatINR(pricing.total)
 };
+
+document.getElementById("bullzModalImg").src = modalBookingData.imageUrl;
+document.getElementById("bullzModalItemName").textContent = modalBookingData.title;
+document.getElementById("bullzModalCategory").textContent = modalBookingData.badge;
+document.getElementById("bullzModalColor").textContent = modalBookingData.color;
+document.getElementById("bullzModalDuration").textContent = modalBookingData.durationLabel;
+document.getElementById("bullzModalDailyRate").textContent = modalBookingData.dailyFormatted + "/day";
+document.getElementById("bullzModalTotal").textContent = modalBookingData.totalFormatted;
+
+window.updateBullzModalPreview();
+document.getElementById("bullzWaModal").classList.add("open");
+};
+
+window.closeBullzModal = function () {
+document.getElementById("bullzWaModal").classList.remove("open");
+};
+
+window.copyBullzModalMessage = function () {
+const text = buildWhatsAppMessage();
+if (navigator.clipboard && text) {
+navigator.clipboard.writeText(text);
+const btn = document.getElementById("bullzCopyMsgBtn");
+btn.textContent = "Copied!";
+setTimeout(function () { btn.textContent = "Copy"; }, 1800);
+}
+};
+
+window.launchBullzWhatsApp = function () {
+const text = buildWhatsAppMessage();
+if (!text) { return; }
+window.open("https://www.google.com/url?q=https://wa.me/&source=gmail&ust=1797692636039000&sa=E" + whatsappNumber + "?text=" + encodeURIComponent(text), "_blank");
+};
+
+document.getElementById("bullzWaModal").addEventListener("click", function (e) {
+if (e.target === this) { window.closeBullzModal(); }
+});
+
+renderCards();
+})();
+</script>
+
 
 renderRentalCards();
 })();
