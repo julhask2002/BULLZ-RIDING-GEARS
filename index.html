@@ -642,15 +642,15 @@ Bullz Riding Gears | North East Tour, Assam & Tezpur Guide
 padding: 60px 20px;
 background: #0f1115;
 color: #f4f6f8;
-font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+font-family: "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
 }
 .bullz-rental-container {
-max-width: 1140px;
+max-width: 1180px;
 margin: 0 auto;
 }
 .bullz-rental-header {
 text-align: center;
-margin-bottom: 40px;
+margin-bottom: 32px;
 }
 .bullz-rental-header h2 {
 font-size: 2rem;
@@ -664,9 +664,36 @@ color: #9aa4b2;
 font-size: 1rem;
 margin: 0;
 }
+.bullz-category-tabs {
+display: flex;
+justify-content: center;
+gap: 12px;
+margin-bottom: 32px;
+flex-wrap: wrap;
+}
+.bullz-tab-btn {
+background: #181c23;
+color: #cbd5e1;
+border: 1px solid #282f3c;
+border-radius: 999px;
+padding: 10px 22px;
+font-size: 0.9rem;
+font-weight: 600;
+cursor: pointer;
+transition: all 0.2s ease;
+}
+.bullz-tab-btn:hover {
+border-color: #ff5722;
+color: #ffffff;
+}
+.bullz-tab-btn.active {
+background: #ff5722;
+border-color: #ff5722;
+color: #ffffff;
+}
 .bullz-rental-grid {
 display: grid;
-grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
 gap: 24px;
 }
 .bullz-gear-card {
@@ -708,9 +735,9 @@ position: relative;
 overflow: hidden;
 }
 .bullz-gear-icon {
-width: 72px;
-height: 72px;
-transition: fill 0.25s ease, transform 0.25s ease;
+width: 82px;
+height: 82px;
+transition: fill 0.25s ease, stroke 0.25s ease, transform 0.25s ease;
 }
 .bullz-stock-pill {
 position: absolute;
@@ -745,14 +772,23 @@ line-height: 1.45;
 .bullz-control-group {
 margin-bottom: 16px;
 }
+.bullz-control-header {
+display: flex;
+justify-content: space-between;
+align-items: center;
+margin-bottom: 8px;
+}
 .bullz-control-label {
-display: block;
 font-size: 0.8rem;
 font-weight: 600;
 color: #cbd5e1;
-margin-bottom: 8px;
 text-transform: uppercase;
 letter-spacing: 0.4px;
+}
+.bullz-color-name {
+font-size: 0.82rem;
+color: #e2e8f0;
+font-weight: 600;
 }
 .bullz-color-swatches {
 display: flex;
@@ -760,24 +796,48 @@ gap: 10px;
 align-items: center;
 flex-wrap: wrap;
 }
-.bullz-swatch-btn {
-width: 30px;
-height: 30px;
-border-radius: 50%;
-border: 2px solid #334155;
+.bullz-swatch-item {
+display: inline-flex;
+align-items: center;
+gap: 7px;
+background: #111419;
+border: 1px solid #2d3544;
+border-radius: 999px;
+padding: 5px 11px 5px 6px;
 cursor: pointer;
-position: relative;
-transition: transform 0.15s ease, border-color 0.15s ease;
-}
-.bullz-swatch-btn.active {
-border-color: #ffffff;
-transform: scale(1.12);
-box-shadow: 0 0 0 2px #ff5722;
-}
-.bullz-color-name {
-font-size: 0.85rem;
+transition: all 0.15s ease;
 color: #e2e8f0;
-margin-left: 4px;
+font-size: 0.78rem;
+}
+.bullz-swatch-item:hover {
+border-color: #ff5722;
+}
+.bullz-swatch-item.active {
+border-color: #ff5722;
+background: rgba(255, 87, 34, 0.14);
+box-shadow: 0 0 0 1px #ff5722;
+}
+.bullz-swatch-item.unavailable {
+opacity: 0.65;
+}
+.bullz-swatch-dot {
+width: 18px;
+height: 18px;
+border-radius: 50%;
+border: 1.5px solid rgba(255, 255, 255, 0.35);
+flex-shrink: 0;
+}
+.bullz-swatch-status {
+width: 7px;
+height: 7px;
+border-radius: 50%;
+flex-shrink: 0;
+}
+.https://www.google.com/url?q=http://bullz-swatch-status.in&source=gmail&ust=1797691991926000&sa=E {
+background: #22c55e;
+}
+.bullz-swatch-status.out {
+background: #ef4444;
 }
 .bullz-day-buttons {
 display: grid;
@@ -803,6 +863,30 @@ background: #ff5722;
 color: #ffffff;
 border-color: #ff5722;
 }
+.bullz-custom-days {
+margin-top: 8px;
+display: flex;
+align-items: center;
+justify-content: space-between;
+gap: 10px;
+background: #111419;
+border: 1px solid #232934;
+border-radius: 8px;
+padding: 7px 12px;
+font-size: 0.8rem;
+color: #9aa4b2;
+}
+.bullz-custom-days input {
+width: 68px;
+background: #181c23;
+border: 1px solid #334155;
+border-radius: 6px;
+color: #ffffff;
+padding: 4px 8px;
+font-size: 0.85rem;
+font-weight: 600;
+text-align: center;
+}
 .bullz-price-box {
 background: #111419;
 border-radius: 10px;
@@ -818,13 +902,24 @@ font-size: 0.8rem;
 color: #9aa4b2;
 }
 .bullz-price-amount {
-font-size: 1.4rem;
+font-size: 1.45rem;
 font-weight: 700;
 color: #ffffff;
 }
 .bullz-price-rate {
 font-size: 0.78rem;
 color: #ff784e;
+margin-top: 2px;
+}
+.bullz-discount-tag {
+display: inline-block;
+margin-left: 6px;
+padding: 2px 6px;
+border-radius: 4px;
+background: rgba(34, 197, 94, 0.16);
+color: #4ade80;
+font-size: 0.7rem;
+font-weight: 600;
 }
 .bullz-rent-btn {
 margin-top: 16px;
@@ -852,8 +947,14 @@ cursor: not-allowed;
 <section class="bullz-rental-section" id="gear-rental">
 <div class="bullz-rental-container">
 <div class="bullz-rental-header">
-<h2>Riding Gear Rentals</h2>
-<p>Select your gear color and rental duration to see live availability and pricing.</p>
+<h2>Bike & Riding Gear Rentals</h2>
+<p>Select a color swatch to check live availability and rate, then pick rental days for instant dynamic pricing.</p>
+</div>
+
+<div class="bullz-category-tabs" id="bullzCategoryTabs">
+<button type="button" class="bullz-tab-btn active" onclick="window.filterBullzCategory('all')">All Rentals</button>
+<button type="button" class="bullz-tab-btn" onclick="window.filterBullzCategory('bike')">Bikes</button>
+<button type="button" class="bullz-tab-btn" onclick="window.filterBullzCategory('gear')">Riding Gear</button>
 </div>
 
 <div class="bullz-rental-grid" id="bullzRentalGrid"></div>
@@ -862,156 +963,245 @@ cursor: not-allowed;
 
 <script>
 (function () {
-// 1. GEAR DATA: Edit prices (in INR), colors, and availability here
-const rentalGearItems = [
+// 1. RENTAL INVENTORY: Edit base daily price (INR), variant price adjustments, colors & stock here
+const rentalInventory = [
 {
-id: 'jacket',
-category: 'Armored Jacket',
-title: 'All-Weather Touring Jacket',
-description: 'CE Level-2 shoulder, elbow & back protection with thermal liner.',
-dailyRates: { 1: 499, 2: 899, 3: 1299, 7: 2699 },
+id: "re-himalayan",
+type: "bike",
+category: "Adventure Bike",
+title: "Royal Enfield Himalayan",
+description: "450cc / 411cc adventure tourer built for Himalayan passes, off-road trails & long-distance luggage.",
+baseDailyRate: 1800,
 variants: [
-{ name: 'Stealth Black', hex: '#1e293b', available: true, stockText: 'Available (4 left)' },
-{ name: 'Racing Red', hex: '#dc2626', available: true, stockText: 'Available (2 left)' },
-{ name: 'Hi-Vis Neon', hex: '#eab308', available: false, stockText: 'Booked Out' }
+{ name: "Slate Salt", hex: "#cbd5e1", available: true, stockCount: 3, dailyDelta: 0 },
+{ name: "Hanle Black", hex: "#1e293b", available: true, stockCount: 2, dailyDelta: 100 },
+{ name: "Kamet White", hex: "#f8fafc", available: false, stockCount: 0, dailyDelta: 100 }
 ],
-svgPath: 'M16 4l-6 4-4 14 4 2 2-9v25h20V15l2 9 4-2-4-14-6-4-3 4h-6l-3-4z'
+svgPath: "M10 34a6 6 0 1 0 0 .01M38 34a6 6 0 1 0 0 .01M10 34l7-14h10l5 7h6M22 20l-3-6h-5M29 27l-5 7H14"
 },
 {
-id: 'helmet',
-category: 'Full-Face Helmet',
-title: 'Aero Pro Carbon Helmet',
-description: 'DOT & ECE 22.06 certified, anti-fog visor, dual-density EPS.',
-dailyRates: { 1: 349, 2: 649, 3: 899, 7: 1899 },
+id: "re-classic-350",
+type: "bike",
+category: "Cruiser Bike",
+title: "Royal Enfield Classic 350",
+description: "349cc J-series retro cruiser with torquey low-end pull and comfortable upright touring posture.",
+baseDailyRate: 1300,
 variants: [
-{ name: 'Matte Charcoal', hex: '#334155', available: true, stockText: 'Available (5 left)' },
-{ name: 'Pearl White', hex: '#f8fafc', available: true, stockText: 'Available (3 left)' },
-{ name: 'Cobalt Blue', hex: '#2563eb', available: true, stockText: 'Available (1 left)' }
+{ name: "Stealth Black", hex: "#0f172a", available: true, stockCount: 4, dailyDelta: 0 },
+{ name: "Desert Sand", hex: "#d6b88d", available: true, stockCount: 2, dailyDelta: 50 },
+{ name: "Chrome Red", hex: "#b91c1c", available: true, stockCount: 1, dailyDelta: 100 }
 ],
-svgPath: 'M24 6C14.1 6 6 13.6 6 23c0 7.2 4.3 13.4 10.6 16.2L20 42h16c3.3 0 6-2.7 6-6v-3c0-14.9-8.1-27-18-27zm-2 14h15.2c1.1 2.5 1.8 5.2 1.8 8H22v-8z'
+svgPath: "M10 34a6 6 0 1 0 0 .01M38 34a6 6 0 1 0 0 .01M10 34l7-14h10l5 7h6M22 20l-3-6h-5M29 27l-5 7H14"
 },
 {
-id: 'boots',
-category: 'Riding Boots',
-title: 'Adventure Touring Boots',
-description: 'Waterproof membrane, ankle torsion brace & oil-resistant sole.',
-dailyRates: { 1: 399, 2: 749, 3: 1049, 7: 2199 },
+id: "re-hunter-350",
+type: "bike",
+category: "Roadster Bike",
+title: "Royal Enfield Hunter 350",
+description: "Agile, lightweight 350cc urban roadster ideal for city rides and twisty mountain roads.",
+baseDailyRate: 1200,
 variants: [
-{ name: 'Obsidian Black', hex: '#0f172a', available: true, stockText: 'Available (3 left)' },
-{ name: 'Saddle Brown', hex: '#92400e', available: true, stockText: 'Available (2 left)' },
-{ name: 'Desert Tan', hex: '#d97706', available: false, stockText: 'Booked Out' }
+{ name: "Rebel Blue", hex: "#2563eb", available: true, stockCount: 3, dailyDelta: 0 },
+{ name: "Dapper Grey", hex: "#64748b", available: true, stockCount: 2, dailyDelta: 0 },
+{ name: "Rebel Red", hex: "#dc2626", available: false, stockCount: 0, dailyDelta: 50 }
 ],
-svgPath: 'M14 6h12v18l10 6v8H10v-8l4-4V6zm-4 34h26v4H10v-4z'
+svgPath: "M10 34a6 6 0 1 0 0 .01M38 34a6 6 0 1 0 0 .01M10 34l7-14h10l5 7h6M22 20l-3-6h-5M29 27l-5 7H14"
+},
+{
+id: "jacket",
+type: "gear",
+category: "Armored Jacket",
+title: "All-Weather Touring Jacket",
+description: "CE Level-2 shoulder, elbow & back protection with removable thermal & rain liner.",
+baseDailyRate: 499,
+variants: [
+{ name: "Stealth Black", hex: "#1e293b", available: true, stockCount: 4, dailyDelta: 0 },
+{ name: "Racing Red", hex: "#dc2626", available: true, stockCount: 2, dailyDelta: 50 },
+{ name: "Hi-Vis Neon", hex: "#eab308", available: false, stockCount: 0, dailyDelta: 50 }
+],
+svgPath: "M16 4l-6 4-4 14 4 2 2-9v25h20V15l2 9 4-2-4-14-6-4-3 4h-6l-3-4z"
+},
+{
+id: "helmet",
+type: "gear",
+category: "Full-Face Helmet",
+title: "Aero Pro Carbon Helmet",
+description: "DOT & ECE 22.06 certified, anti-fog Pinlock visor & dual-density EPS liner.",
+baseDailyRate: 349,
+variants: [
+{ name: "Matte Charcoal", hex: "#334155", available: true, stockCount: 5, dailyDelta: 0 },
+{ name: "Pearl White", hex: "#f8fafc", available: true, stockCount: 3, dailyDelta: 30 },
+{ name: "Cobalt Blue", hex: "#2563eb", available: true, stockCount: 1, dailyDelta: 50 }
+],
+svgPath: "M24 6C14.1 6 6 13.6 6 23c0 7.2 4.3 13.4 10.6 16.2L20 42h16c3.3 0 6-2.7 6-6v-3c0-14.9-8.1-27-18-27zm-2 14h15.2c1.1 2.5 1.8 5.2 1.8 8H22v-8z"
+},
+{
+id: "boots",
+type: "gear",
+category: "Riding Boots",
+title: "Adventure Touring Boots",
+description: "Waterproof membrane, ankle torsion brace & high-grip oil-resistant sole.",
+baseDailyRate: 399,
+variants: [
+{ name: "Obsidian Black", hex: "#0f172a", available: true, stockCount: 3, dailyDelta: 0 },
+{ name: "Saddle Brown", hex: "#92400e", available: true, stockCount: 2, dailyDelta: 40 },
+{ name: "Desert Tan", hex: "#d97706", available: false, stockCount: 0, dailyDelta: 40 }
+],
+svgPath: "M14 6h12v18l10 6v8H10v-8l4-4V6zm-4 34h26v4H10v-4z"
 }
 ];
 
+const presetDays = [1, 2, 3, 7];
+let activeCategory = "all";
 const state = {};
-rentalGearItems.forEach(item => {
-state[https://www.google.com/url?q=http://item.id&source=gmail&ust=1797691502471000&sa=E] = { variantIndex: 0, days: 1 };
+rentalInventory.forEach(function (item) {
+state[https://www.google.com/url?q=http://item.id&source=gmail&ust=1797691991927000&sa=E] = { variantIndex: 0, days: 1 };
 });
 
-const gridEl = document.getElementById('bullzRentalGrid');
-
-function renderGearCards() {
-gridEl.innerHTML = rentalGearItems.map(item => {
-const current = state[https://www.google.com/url?q=http://item.id&source=gmail&ust=1797691502471000&sa=E];
-const activeVariant = item.variants[current.variantIndex];
-const totalPrice = item.dailyRates[current.days];
-const perDayAvg = Math.round(totalPrice / current.days);
-
-const swatchesHtml = item.variants.map((v, idx) => `
-<button
-type="button"
-class="bullz-swatch-btn ${idx === current.variantIndex ? 'active' : ''}"
-style="background-color: ${v.hex};"
-title="${https://www.google.com/url?q=http://v.name&source=gmail&ust=1797691502471000&sa=E}"
-onclick="window.selectBullzColor('${https://www.google.com/url?q=http://item.id&source=gmail&ust=1797691502471000&sa=E}', ${idx})"
-></button>
-`).join('');
-
-const daysHtml = Object.keys(item.dailyRates).map(dayKey => {
-const d = Number(dayKey);
-return `
-<button
-type="button"
-class="bullz-day-btn ${d === current.days ? 'active' : ''}"
-onclick="window.selectBullzDays('${https://www.google.com/url?q=http://item.id&source=gmail&ust=1797691502471000&sa=E}', ${d})"
->${d} ${d === 1 ? 'Day' : 'Days'}</button>
-`;
-}).join('');
-
-return `
-<div class="bullz-gear-card">
-<div>
-<span class="bullz-gear-badge">${item.category}</span>
-<div class="bullz-gear-preview">
-<span class="bullz-stock-pill ${activeVariant.available ? 'bullz-in-stock' : 'bullz-out-stock'}">
-${activeVariant.stockText}
-</span>
-<svg class="bullz-gear-icon" viewBox="0 0 48 48" style="fill: ${activeVariant.hex}; stroke: #94a3b8; stroke-width: 1.5;">
-<path d="${item.svgPath}"></path>
-</svg>
-</div>
-<h3 class="bullz-gear-title">${item.title}</h3>
-<p class="bullz-gear-desc">${item.description}</p>
-
-<div class="bullz-control-group">
-<span class="bullz-control-label">Color: <span class="bullz-color-name">${activeVariant.name}</span></span>
-<div class="bullz-color-swatches">${swatchesHtml}</div>
-</div>
-
-<div class="bullz-control-group">
-<span class="bullz-control-label">Rental Duration</span>
-<div class="bullz-day-buttons">${daysHtml}</div>
-</div>
-</div>
-
-<div>
-<div class="bullz-price-box">
-<div>
-<div class="bullz-price-label">Total for ${current.days} ${current.days === 1 ? 'Day' : 'Days'}</div>
-<div class="bullz-price-rate">₹${perDayAvg} / day</div>
-</div>
-<div class="bullz-price-amount">₹${totalPrice}</div>
-</div>
-<button
-type="button"
-class="bullz-rent-btn"
-${activeVariant.available ? '' : 'disabled'}
-onclick="window.bookBullzGear('${https://www.google.com/url?q=http://item.id&source=gmail&ust=1797691502471000&sa=E}')"
->
-${activeVariant.available ? 'Book ' + activeVariant.name : 'Currently Unavailable'}
-</button>
-</div>
-</div>
-`;
-}).join('');
+function calculatePricing(baseRate, variantDelta, days) {
+const effectiveDaily = baseRate + (variantDelta || 0);
+let discountPercent = 0;
+if (days >= 7) {
+discountPercent = 15;
+} else if (days >= 3) {
+discountPercent = 10;
+} else if (days === 2) {
+discountPercent = 5;
 }
+const discountedDaily = Math.round(effectiveDaily * (1 - discountPercent / 100));
+const total = discountedDaily * days;
+return { effectiveDaily: effectiveDaily, discountedDaily: discountedDaily, total: total, discountPercent: discountPercent };
+}
+
+const gridEl = document.getElementById("bullzRentalGrid");
+
+function renderRentalCards() {
+const visibleItems = activeCategory === "all"
+? rentalInventory
+: rentalInventory.filter(function (item) { return item.type === activeCategory; });
+
+gridEl.innerHTML = visibleItems.map(function (item) {
+const current = state[https://www.google.com/url?q=http://item.id&source=gmail&ust=1797691991927000&sa=E];
+const activeVariant = item.variants[current.variantIndex];
+const pricing = calculatePricing(item.baseDailyRate, activeVariant.dailyDelta, current.days);
+
+const swatchesHtml = item.variants.map(function (v, idx) {
+const statusLabel = v.available ? (v.stockCount + " left") : "Out";
+const activeClass = idx === current.variantIndex ? "active" : "";
+const availClass = v.available ? "" : "unavailable";
+const dotClass = v.available ? "in" : "out";
+const titleText = https://www.google.com/url?q=http://v.name&source=gmail&ust=1797691991927000&sa=E + " - " + (v.available ? v.stockCount + " in stock" : "Out of stock");
+return "<button type=\"button\" class=\"bullz-swatch-item " + activeClass + " " + availClass + "\" title=\"" + titleText + "\" onclick=\"window.selectBullzColor('" + https://www.google.com/url?q=http://item.id&source=gmail&ust=1797691991927000&sa=E + "', " + idx + ")\">" +
+"<span class=\"bullz-swatch-dot\" style=\"background-color: " + v.hex + ";\"></span>" +
+"<span>" + https://www.google.com/url?q=http://v.name&source=gmail&ust=1797691991927000&sa=E + "</span>" +
+"<span class=\"bullz-swatch-status " + dotClass + "\" aria-label=\"" + statusLabel + "\"></span>" +
+"</button>";
+}).join("");
+
+const daysHtml = presetDays.map(function (d) {
+const activeClass = d === current.days ? "active" : "";
+const dayWord = d === 1 ? "Day" : "Days";
+return "<button type=\"button\" class=\"bullz-day-btn " + activeClass + "\" onclick=\"window.selectBullzDays('" + https://www.google.com/url?q=http://item.id&source=gmail&ust=1797691991927000&sa=E + "', " + d + ")\">" + d + " " + dayWord + "</button>";
+}).join("");
+
+const iconStyle = item.type === "bike"
+? ("fill: none; stroke: " + activeVariant.hex + "; stroke-width: 2.6; stroke-linecap: round; stroke-linejoin: round;")
+: ("fill: " + activeVariant.hex + "; stroke: #94a3b8; stroke-width: 1.5;");
+
+const stockBadgeText = activeVariant.available
+? ("In Stock (" + activeVariant.stockCount + (item.type === "bike" ? " bikes" : " left") + ")")
+: "Booked Out";
+
+const discountBadge = pricing.discountPercent > 0
+? ("<span class=\"bullz-discount-tag\">" + pricing.discountPercent + "% OFF</span>")
+: "";
+
+const dayLabel = current.days === 1 ? "Day" : "Days";
+const btnText = activeVariant.available
+? ("Book " + activeVariant.name + " (₹" + pricing.total + ")")
+: "Currently Unavailable";
+
+return "<div class=\"bullz-gear-card\">" +
+"<div>" +
+"<span class=\"bullz-gear-badge\">" + item.category + "</span>" +
+"<div class=\"bullz-gear-preview\">" +
+"<span class=\"bullz-stock-pill " + (activeVariant.available ? "bullz-in-stock" : "bullz-out-stock") + "\">" + stockBadgeText + "</span>" +
+"<svg class=\"bullz-gear-icon\" viewBox=\"0 0 48 48\" style=\"" + iconStyle + "\"><path d=\"" + item.svgPath + "\"></path></svg>" +
+"</div>" +
+"<h3 class=\"bullz-gear-title\">" + item.title + "</h3>" +
+"<p class=\"bullz-gear-desc\">" + item.description + "</p>" +
+"<div class=\"bullz-control-group\">" +
+"<div class=\"bullz-control-header\">" +
+"<span class=\"bullz-control-label\">Color & Availability</span>" +
+"<span class=\"bullz-color-name\">" + activeVariant.name + "</span>" +
+"</div>" +
+"<div class=\"bullz-color-swatches\">" + swatchesHtml + "</div>" +
+"</div>" +
+"<div class=\"bullz-control-group\">" +
+"<div class=\"bullz-control-header\">" +
+"<span class=\"bullz-control-label\">Rental Duration</span>" +
+"<span class=\"bullz-color-name\">" + current.days + " " + dayLabel + "</span>" +
+"</div>" +
+"<div class=\"bullz-day-buttons\">" + daysHtml + "</div>" +
+"<div class=\"bullz-custom-days\">" +
+"<span>Custom days (1-30):</span>" +
+"<input type=\"number\" min=\"1\" max=\"30\" value=\"" + current.days + "\" onchange=\"window.selectBullzDays('" + https://www.google.com/url?q=http://item.id&source=gmail&ust=1797691991927000&sa=E + "', this.value)\" />" +
+"</div>" +
+"</div>" +
+"</div>" +
+"<div>" +
+"<div class=\"bullz-price-box\">" +
+"<div>" +
+"<div class=\"bullz-price-label\">Total for " + current.days + " " + dayLabel + discountBadge + "</div>" +
+"<div class=\"bullz-price-rate\">₹" + pricing.discountedDaily + " / day</div>" +
+"</div>" +
+"<div class=\"bullz-price-amount\">₹" + pricing.total + "</div>" +
+"</div>" +
+"<button type=\"button\" class=\"bullz-rent-btn\" " + (activeVariant.available ? "" : "disabled") + " onclick=\"window.bookBullzItem('" + https://www.google.com/url?q=http://item.id&source=gmail&ust=1797691991927000&sa=E + "')\">" + btnText + "</button>" +
+"</div>" +
+"</div>";
+}).join("");
+}
+
+window.filterBullzCategory = function (category) {
+activeCategory = category;
+const buttons = document.querySelectorAll("#bullzCategoryTabs .bullz-tab-btn");
+buttons.forEach(function (btn) {
+const text = btn.textContent.toLowerCase();
+const isMatch = (category === "all" && text.indexOf("all") !== -1) ||
+(category === "bike" && text.indexOf("bike") !== -1) ||
+(category === "gear" && text.indexOf("gear") !== -1);
+btn.classList.toggle("active", isMatch);
+});
+renderRentalCards();
+};
 
 window.selectBullzColor = function (itemId, variantIndex) {
 state[itemId].variantIndex = variantIndex;
-renderGearCards();
+renderRentalCards();
 };
 
-window.selectBullzDays = function (itemId, days) {
-state[itemId].days = days;
-renderGearCards();
+window.selectBullzDays = function (itemId, rawDays) {
+const parsed = Math.max(1, Math.min(30, parseInt(rawDays, 10) || 1));
+state[itemId].days = parsed;
+renderRentalCards();
 };
 
-window.bookBullzGear = function (itemId) {
-const item = rentalGearItems.find(g => https://www.google.com/url?q=http://g.id&source=gmail&ust=1797691502471000&sa=E === itemId);
+window.bookBullzItem = function (itemId) {
+const item = rentalInventory.find(function (g) { return https://www.google.com/url?q=http://g.id&source=gmail&ust=1797691991927000&sa=E === itemId; });
 const current = state[itemId];
 const variant = item.variants[current.variantIndex];
-const price = item.dailyRates[current.days];
+const pricing = calculatePricing(item.baseDailyRate, variant.dailyDelta, current.days);
 alert(
-'Selected: ' + item.title +
-'\nColor: ' + https://www.google.com/url?q=http://variant.name&source=gmail&ust=1797691502471000&sa=E +
-'\nDuration: ' + current.days + (current.days === 1 ? ' Day' : ' Days') +
-'\nTotal Price: ₹' + price
+"Selected: " + item.title +
+"\nColor: " + https://www.google.com/url?q=http://variant.name&source=gmail&ust=1797691991927000&sa=E +
+"\nDuration: " + current.days + (current.days === 1 ? " Day" : " Days") +
+"\nRate: ₹" + pricing.discountedDaily + "/day" +
+"\nTotal Price: ₹" + pricing.total
 );
 };
 
-renderGearCards();
+renderRentalCards();
 })();
 </script>
 </body>
